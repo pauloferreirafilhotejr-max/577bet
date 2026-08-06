@@ -73,7 +73,7 @@ class AdminPanelProvider extends PanelProvider
     return $panel
         ->default()
         ->id('admin')
-        ->path(env("FILAMENT_BASE_URL"))
+        ->path('admin')
         ->login()
         ->colors([
             'danger' => Color::Red,       // Vermelho (para alertas ou erros)
