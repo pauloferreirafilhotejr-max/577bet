@@ -24,8 +24,10 @@ RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
     && apt-get install -y nodejs
 
 # Instala dependências do frontend e gera o build do Vite
-RUN npm install
-RUN npm run build
+RUN npm install \
+    && npm run build \
+    && ls -la public/build \
+    && test -f public/build/manifest.json
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
     && mkdir -p storage/framework/cache \
